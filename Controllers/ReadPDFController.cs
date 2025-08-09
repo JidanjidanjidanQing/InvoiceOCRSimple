@@ -101,31 +101,36 @@ namespace OCRSimple.Controllers
             ////-----------------------------------------
             //匹配名称
             string name = "0";
-            int startIndex = text.IndexOf("瑞阳制药股份有限公司");
+            int startIndex = text.IndexOf("名称");
             if (startIndex > -1)
-                name = "1";
+            { 
+                name = InvoiceName.readInvoiceName(text.Substring(startIndex, 30));
+            }
             Console.WriteLine("name=" + name);
 
 
             //匹配纳税人识别号
             string tax_code = "0";
-            startIndex = text.IndexOf("913703001686121827");
-            if (startIndex > -1)
-                tax_code = "1";
+            startIndex = text.IndexOf("纳税人识别号");
+            if (startIndex > -1) 
+            {
+                tax_code = InvoiceTaxID.readInvoiceTaxID(text.Substring(startIndex, 30));
+            }
+                
             Console.WriteLine("tax_code=" + tax_code);
 
 
             // 匹配发票号码
             
             startIndex = text.IndexOf("发票号码");
-            string invoiceCode = "";
+            string invoiceNumber = "";
             //startIndex = 0;
             if (startIndex > -1)
             {
-                invoiceCode = InvoiceCode.readInvoiceCode(text.Substring(startIndex, 30));
+                invoiceNumber = InvoiceCode.readInvoiceCode(text.Substring(startIndex, 30));
             }
-            Console.WriteLine("invoiceCode = " + invoiceCode);
-            Console.WriteLine("invoiceCodePos = " + startIndex);
+            Console.WriteLine("invoiceNumber = " + invoiceNumber);
+            Console.WriteLine("invoiceNumberPos = " + startIndex);
 
             // 匹配开票日期
             startIndex = 0;
@@ -155,7 +160,7 @@ namespace OCRSimple.Controllers
 
 
             //如果PDF读取失败，转为OCR识别
-            if (name == "0" || tax_code == "0" || invoiceCode == "" || invoiceDate == "" ||  smallAmount == "")
+            if (name == "0" || tax_code == "0" || invoiceNumber == "" || invoiceDate == "" ||  smallAmount == "")
             {
                 //pdf转图片
                 Console.WriteLine("--------------------pdf转图片:");
@@ -180,7 +185,7 @@ namespace OCRSimple.Controllers
             {
                 name = name,
                 tax_code = tax_code,
-                invoiceNumber = invoiceCode,
+                invoiceNumber = invoiceNumber,
                 invoiceDate = invoiceDate,
                 smallAmount = smallAmount
             };

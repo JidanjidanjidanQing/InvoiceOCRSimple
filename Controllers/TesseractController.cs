@@ -32,7 +32,7 @@ namespace OCRSimple.Controllers
             string invoiceDate;
             string invoiceValue;
 
-            var tess = new TesseractEngine(@"O:/software/tesseract-ocr/tessdata", "chi_sim", EngineMode.Default);//构建对象并加载训练好的数据
+            var tess = new TesseractEngine(@"E:/software/tesseract_ocr/tessdata", "chi_sim", EngineMode.Default);//构建对象并加载训练好的数据
             //tess.DefaultPageSegMode = PageSegMode.SingleLine;//设为单行识别
             {//识别区域1：发票号码、开票日期
                 var page = tess.Process(Pix.LoadFromFile("cutimage/" + datetime + "area1.png"));//处理图片
@@ -77,19 +77,18 @@ namespace OCRSimple.Controllers
                 Console.WriteLine(text);
 
                 name = "0";
-                int startIndex = text.IndexOf("瑞阳制药股份有限公司");
+                int startIndex = text.IndexOf("名称");
                 if (startIndex > -1)
                 {
-                    name = "1";
+                    name = InvoiceName.readInvoiceName(text.Substring(startIndex, 30));
                 }
                 Console.WriteLine("name=" + name);
 
 
-                tax_code = "0";
-                startIndex = text.IndexOf("913703001686121827");
+                startIndex = text.IndexOf("纳税人识别号");
                 if (startIndex > -1)
                 {
-                    tax_code = "1";
+                    tax_code = InvoiceTaxID.readInvoiceTaxID(text.Substring(startIndex, 30));
                 }
                 Console.WriteLine("tax_code=" + tax_code);
             }
