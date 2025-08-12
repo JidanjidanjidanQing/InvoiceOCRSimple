@@ -102,6 +102,7 @@ namespace OCRSimple.Controllers
             //匹配名称
             string name = "0";
             int startIndex = text.IndexOf("名称");
+
             if (startIndex > -1)
             { 
                 name = InvoiceName.readInvoiceName(text.Substring(startIndex, 30));

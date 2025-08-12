@@ -11,13 +11,13 @@ namespace OCRSimple.Utility
                 return null;
             }
 
-            int i = 0;
-            while (i < text.Length)
-            {
-                if (!char.IsDigit(text[i]))
-                    return null;
-                i++;
-            }
+            //int i = 0;
+            //while (i < text.Length)
+            //{
+            //    if (!char.IsDigit(text[i]))
+            //        return null;
+            //    i++;
+            //}
 
             return text;
         }
@@ -28,25 +28,9 @@ namespace OCRSimple.Utility
 
             if (true)
             {
-                var invoiceNameRegex = new Regex(@"名称：(\d+)");
+                var invoiceNameRegex = new Regex(@"名称：(.+有限公司)");
                 var invoiceNameMatch = invoiceNameRegex.Match(text);
                 invoiceName = invoiceNameMatch.Groups[1].Value;
-
-                if (InvoiceName.isRuleWorked(invoiceName) != null)
-                    return invoiceName;
-            }
-
-            //2024.05.25 更新规则
-            if (true)
-            {
-                int i = 5;
-
-                while (i < text.Length && char.IsDigit(text[i]))
-                {
-                    i++;
-                }
-
-                invoiceName = text.Substring(5, i - 5);
 
                 if (InvoiceName.isRuleWorked(invoiceName) != null)
                     return invoiceName;

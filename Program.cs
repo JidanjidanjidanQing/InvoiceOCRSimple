@@ -16,6 +16,7 @@ namespace OCRSimple
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.WebHost.UseUrls("http://192.168.8.163:12361");
 
             var app = builder.Build();
 
